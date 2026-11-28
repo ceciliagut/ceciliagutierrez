@@ -2,6 +2,10 @@ export type Locale = "en" | "es";
 
 export const translations = {
   en: {
+    meta: {
+      title: "Cecilia Gutierrez — Personal Website",
+      description: "Cecilia Gutierrez — Senior Fullstack Engineer at N26, artist, and writer. Based in Barcelona, from Uruguay.",
+    },
     nav: {
       about: "About",
       work: "Art",
@@ -78,6 +82,10 @@ export const translations = {
     },
   },
   es: {
+    meta: {
+      title: "Cecilia Gutierrez — Sitio Personal",
+      description: "Cecilia Gutierrez — Senior Fullstack Engineer en N26, artista y escritora. Vive en Barcelona, de Uruguay.",
+    },
     nav: {
       about: "Sobre mí",
       work: "Arte",
@@ -157,6 +165,7 @@ export const translations = {
 
 // Use a structural type so both locales are assignable
 export type Translations = {
+  meta: { title: string; description: string };
   nav: { about: string; work: string; writing: string; mentoring: string; connect: string };
   hero: { location: string; greeting: string; tagline: string; taglineItalic: string; scroll: string };
   about: { label: string; heading: string; headingAccent: string; p1: string; p1Company: string; p1End: string; p1University: string; p1End2: string; p2: string; p3: string };

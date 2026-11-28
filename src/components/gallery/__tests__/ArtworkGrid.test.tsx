@@ -38,24 +38,7 @@ const categoryLabels: Record<string, string> = {
 };
 
 describe("ArtworkGrid", () => {
-  it("renders links to detail pages for each artwork", () => {
-    render(
-      <ArtworkGrid
-        artworks={artworks}
-        titles={titles}
-        subtitles={subtitles}
-        categoryLabels={categoryLabels}
-        locale="en"
-      />
-    );
-
-    const links = screen.getAllByRole("link");
-    expect(links).toHaveLength(2);
-    expect(links[0]).toHaveAttribute("href", "/gallery/oil-fallen-angel");
-    expect(links[1]).toHaveAttribute("href", "/gallery/digital-tigers");
-  });
-
-  it("uses /es prefix for Spanish locale", () => {
+  it("renders links to detail pages for each artwork (default locale, no prefix)", () => {
     render(
       <ArtworkGrid
         artworks={artworks}
@@ -67,7 +50,24 @@ describe("ArtworkGrid", () => {
     );
 
     const links = screen.getAllByRole("link");
-    expect(links[0]).toHaveAttribute("href", "/es/gallery/oil-fallen-angel");
+    expect(links).toHaveLength(2);
+    expect(links[0]).toHaveAttribute("href", "/gallery/oil-fallen-angel");
+    expect(links[1]).toHaveAttribute("href", "/gallery/digital-tigers");
+  });
+
+  it("uses /en prefix for English locale", () => {
+    render(
+      <ArtworkGrid
+        artworks={artworks}
+        titles={titles}
+        subtitles={subtitles}
+        categoryLabels={categoryLabels}
+        locale="en"
+      />
+    );
+
+    const links = screen.getAllByRole("link");
+    expect(links[0]).toHaveAttribute("href", "/en/gallery/oil-fallen-angel");
   });
 
   it("displays artwork title from titles record", () => {

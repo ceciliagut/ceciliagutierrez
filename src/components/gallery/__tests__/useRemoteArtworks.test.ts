@@ -82,7 +82,20 @@ describe("useRemoteArtworks", () => {
     expect(fallenAngel.videoSrc).toBeUndefined();
   });
 
-  it("resolves English titles when on root path", async () => {
+  it("resolves Spanish titles when on root path (default locale)", async () => {
+    mockFetch(sampleManifest);
+    const { result } = renderHook(() => useRemoteArtworks());
+
+    await waitFor(() => {
+      expect(result.current.titles["oil-fallen-angel"]).toBe("El Ángel Caído");
+    });
+
+    expect(result.current.titles["oil-marble-bust"]).toBe("Busto de Mármol");
+  });
+
+  it("resolves English titles when on /en path", async () => {
+    setLocale("/en/");
+
     mockFetch(sampleManifest);
     const { result } = renderHook(() => useRemoteArtworks());
 
@@ -94,19 +107,6 @@ describe("useRemoteArtworks", () => {
     expect(result.current.titles["digital-tigers"]).toBe("Me Chama de Gato");
   });
 
-  it("resolves Spanish titles when on /es path", async () => {
-    setLocale("/es/");
-
-    mockFetch(sampleManifest);
-    const { result } = renderHook(() => useRemoteArtworks());
-
-    await waitFor(() => {
-      expect(result.current.titles["oil-fallen-angel"]).toBe("El Ángel Caído");
-    });
-
-    expect(result.current.titles["oil-marble-bust"]).toBe("Busto de Mármol");
-  });
-
   it("uses title as alt text for images", async () => {
     mockFetch(sampleManifest);
     const { result } = renderHook(() => useRemoteArtworks());
@@ -115,7 +115,7 @@ describe("useRemoteArtworks", () => {
       expect(result.current.artworks).toHaveLength(3);
     });
 
-    expect(result.current.artworks[0].images[0].alt).toBe("The Fallen Angel");
+    expect(result.current.artworks[0].images[0].alt).toBe("El Ángel Caído");
   });
 
   it("humanizes slug as alt text when title is missing", async () => {
@@ -134,7 +134,7 @@ describe("useRemoteArtworks", () => {
     const { result } = renderHook(() => useRemoteArtworks());
 
     await waitFor(() => {
-      expect(result.current.subtitles["oil-test-piece"]).toBe("Oil on canvas");
+      expect(result.current.subtitles["oil-test-piece"]).toBe("Óleo sobre lienzo");
     });
   });
 

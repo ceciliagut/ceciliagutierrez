@@ -9,8 +9,9 @@ export default defineConfig({
     react(),
     sitemap({ filter: (page) => !page.includes("/design-system") }),
   ],
+  // Keep defaultLocale in sync with src/i18n/utils.ts
   i18n: {
-    defaultLocale: "en",
+    defaultLocale: "es",
     locales: ["en", "es"],
     routing: {
       prefixDefaultLocale: false,

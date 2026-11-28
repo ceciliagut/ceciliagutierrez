@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/es/:path*", "destination": "/:path*", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/hero-photo-bw.jpg",
