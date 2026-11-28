@@ -1,14 +1,16 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
+import { getLocaleFromPath, getLocalePath, getTranslations } from "@/i18n/utils";
+import type { Locale } from "@/i18n/translations";
 
-const isSpanish = Astro.url.pathname.startsWith("/es");
-const locale = isSpanish ? "es" : "en";
+const locale = getLocaleFromPath(Astro.url.pathname) as Locale;
+const isSpanish = locale === "es";
 const title = isSpanish ? "404 — Página no encontrada" : "404 — Page Not Found";
 const description = isSpanish ? "Esta página no existe." : "This page does not exist.";
 const message = isSpanish ? "Página no encontrada" : "Page not found";
 const linkText = isSpanish ? "Volver al inicio" : "Return home";
-const linkHref = isSpanish ? "/es/" : "/";
+const linkHref = getLocalePath(locale);
 ---
 
 <BaseLayout

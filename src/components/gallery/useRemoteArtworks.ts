@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import type { Artwork, ArtworkCategory } from "./types";
+import { getLocaleFromPath } from "@/i18n/utils";
 
 const R2 = import.meta.env.PUBLIC_R2_URL;
 
@@ -20,19 +21,11 @@ interface GalleryEntry {
 }
 
 type GalleryManifest = Record<string, GalleryEntry[]>;
-type Locale = "en" | "es";
 
 interface RemoteGallery {
   artworks: Artwork[];
   titles: Record<string, string>;
   subtitles: Record<string, string>;
-}
-
-function getLocale(): Locale {
-  if (typeof window !== "undefined" && window.location.pathname.startsWith("/es")) {
-    return "es";
-  }
-  return "en";
 }
 
 function humanize(slug: string): string {
@@ -51,7 +44,7 @@ export function useRemoteArtworks(): RemoteGallery {
   });
 
   useEffect(() => {
-    const locale = getLocale();
+    const locale = getLocaleFromPath(window.location.pathname);
 
     fetch(`${R2}/gallery.json`)
       .then((res) => (res.ok ? res.json() : null))

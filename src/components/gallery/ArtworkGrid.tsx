@@ -1,6 +1,7 @@
 import { Play, Layers } from "lucide-react";
 import type { Artwork } from "./types";
 import { getFallbackSrc } from "./image-fallback";
+import { getLocalePrefix } from "@/i18n/utils";
 
 interface ArtworkGridProps {
   artworks: Artwork[];
@@ -11,7 +12,7 @@ interface ArtworkGridProps {
 }
 
 const ArtworkGrid = ({ artworks, titles, subtitles, categoryLabels, locale }: ArtworkGridProps) => {
-  const pathPrefix = locale === "es" ? "/es" : "";
+  const pathPrefix = getLocalePrefix(locale as "en" | "es");
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">

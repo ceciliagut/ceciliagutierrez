@@ -2,14 +2,15 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HomePage from "@/components/HomePage.astro";
 import { getTranslations } from "@/i18n/utils";
+import type { Locale } from "@/i18n/translations";
 
-const locale = "es";
+const locale = Astro.currentLocale as Locale;
 const t = getTranslations(locale);
 ---
 
 <BaseLayout
-  title="Cecilia Gutierrez — Sitio Personal"
-  description="Cecilia Gutierrez — Senior Fullstack Engineer en N26, artista y escritora. Vive en Barcelona, de Uruguay."
+  title={t.meta.title}
+  description={t.meta.description}
   locale={locale}
 >
   <HomePage t={t} locale={locale} />
