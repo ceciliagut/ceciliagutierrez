@@ -1,6 +1,8 @@
 ---
 import ArrowUpRight from "@/components/icons/ArrowUpRight.astro";
+import SocialIcon from "@/components/icons/SocialIcon.astro";
 import type { Translations } from "@/i18n/translations";
+import { socialLinks } from "@/i18n/translations";
 
 interface Props {
   t: Translations;
@@ -8,25 +10,10 @@ interface Props {
 
 const { t } = Astro.props;
 const year = new Date().getFullYear();
-
-const links = [
-  {
-    label: "Email",
-    href: "mailto:ceciliainesgutierrez@gmail.com",
-    display: "ceciliainesgutierrez@gmail.com",
-    external: false,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/gutierrez-cecilia/",
-    display: "linkedin.com/in/gutierrez-cecilia",
-    external: true,
-  },
-];
+const iconClass = "text-white/70 group-hover:text-white transition-colors duration-300";
 ---
 
 <section id="connect" class="relative h-[70vh] max-h-[700px] md:max-h-[800px] px-4 md:px-16 overflow-hidden flex items-center justify-center">
-  <!-- Sunflower background -->
   <img
     src="/footer-sunflower.jpg"
     alt="Sunflower photograph"
@@ -47,31 +34,26 @@ const links = [
     </div>
 
     <div class="space-y-0 max-w-lg mx-auto">
-      {links.map((link) => (
+      {socialLinks.map((link) => (
         <a
           href={link.href}
           target={link.external ? "_blank" : undefined}
           rel={link.external ? "noopener noreferrer" : undefined}
           data-animate
-          class="group flex items-center justify-between py-8 border-b border-white/20 hover:border-white/50 transition-colors duration-300"
+          class="group flex items-center justify-between py-8 border-b border-white/20 hover:border-white/50 transition-colors duration-300 last:border-b-0"
         >
-          <div>
-            <span class="font-body text-[10px] tracking-[0.4em] uppercase text-white/50 block mb-2">
-              {link.label}
-            </span>
-            <span class="font-body text-base md:text-lg text-white hover:text-white transition-colors duration-300">
-              {link.display}
-            </span>
-          </div>
+          <span class="font-body text-base md:text-lg text-white flex items-center gap-3">
+            <SocialIcon name={link.icon} size={18} class={iconClass} />
+            {link.display}
+          </span>
           <ArrowUpRight
             size={16}
-            class="text-white/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300"
+            class="ml-4 shrink-0 text-white/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300"
           />
         </a>
       ))}
     </div>
 
-    <!-- Footer -->
     <footer data-animate="fade-in" class="mt-16 text-center">
       <p class="font-body text-[10px] tracking-[0.3em] uppercase text-white/70">
         {t.connect.footer.replace("{year}", String(year))}

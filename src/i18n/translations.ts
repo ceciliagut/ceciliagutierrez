@@ -8,8 +8,8 @@ export const translations = {
     },
     nav: {
       about: "About",
-      work: "Art",
-      writing: "Writing",
+      work: "Visual art",
+      writing: "Written art",
       mentoring: "Mentoring",
       connect: "Connect",
     },
@@ -24,18 +24,14 @@ export const translations = {
       label: "About",
       heading: "A note,",
       headingAccent: "from me",
-      p1: `Uruguayan, living in Barcelona. I've been at`,
-      p1Company: "N26",
-      p1End: `since 2022, now as a Senior Fullstack Engineer. Graduated from`,
-      p1University: "UdelaR",
-      p1End2: `, Montevideo, Uruguay. I paint. I write. I draw.`,
-      p2: ``,
-      p3: ``,
+      p1: `Born in Uruguay, living in Barcelona. I'm an artist and an engineer. All with the same mindset: a creative mind needs a framework to grow and reach its full potential.`,
+      p2: `There's nothing more <em>generous, human, and valuable</em> than being who you are, embracing all your facets.`,
+      p3: `Here, I lend you my lenses to see the world through my eyes.`,
     },
     gallery: {
-      label: "Art",
-      heading: "",
-      headingAccent: "Studies",
+      label: "",
+      heading: "Visual",
+      headingAccent: "art",
       categories: {
         all: "All",
         charcoal: "Charcoal",
@@ -48,9 +44,9 @@ export const translations = {
       backToGallery: "Back to gallery",
     },
     writing: {
-      label: "Writing",
-      heading: "Words,",
-      headingAccent: "too",
+      label: "",
+      heading: "Written",
+      headingAccent: "art",
       medium: "An archive of writings on engineering. Only in English.",
       substack: "New writings. Only in Spanish.",
       latestPosts: "Latest posts",
@@ -88,14 +84,14 @@ export const translations = {
     },
     nav: {
       about: "Sobre mí",
-      work: "Arte",
-      writing: "Escritos",
+      work: "Arte visual",
+      writing: "Arte escrito",
       mentoring: "Mentorías",
       connect: "Contacto",
     },
     hero: {
       location: "",
-      greeting: "Hey, soy",
+      greeting: "Hola, soy",
       tagline: "",
       taglineItalic: "",
       scroll: "scroll",
@@ -104,18 +100,14 @@ export const translations = {
       label: "Sobre mí",
       heading: "Una nota,",
       headingAccent: "de mi parte",
-      p1: `Uruguaya, viviendo en Barcelona. Trabajo en`,
-      p1Company: "N26",
-      p1End: `desde 2022, ahora como Senior Fullstack Engineer. Graduada de`,
-      p1University: "UdelaR",
-      p1End2: `, Montevideo, Uruguay. Pinto. Escribo. Dibujo.`,
-      p2: ``,
-      p3: ``,
+      p1: `Nacida en Uruguay, viviendo en Barcelona. Soy artista e ingeniera. Todo con el mismo mindset: una mente creativa necesita un marco para crecer y llegar a su mayor potencial.`,
+      p2: `No hay nada más <em>generoso, humano y valioso</em> que ser quien sos integrando todas tus facetas.`,
+      p3: `Acá te presto mis lentes para ver el mundo a través de mis ojos.`,
     },
     gallery: {
-      label: "Arte",
-      heading: "",
-      headingAccent: "Estudios",
+      label: "",
+      heading: "Arte",
+      headingAccent: "visual",
       categories: {
         all: "Todo",
         charcoal: "Carboncillo",
@@ -128,9 +120,9 @@ export const translations = {
       backToGallery: "Volver a la galería",
     },
     writing: {
-      label: "Escritos",
-      heading: "Mis palabras",
-      headingAccent: "",
+      label: "",
+      heading: "Arte",
+      headingAccent: "escrito",
       medium: "Un archivo de escritos sobre ingeniería. Solo en inglés.",
       substack: "Nuevos escritos. Solo en español.",
       latestPosts: "Publicaciones recientes",
@@ -163,12 +155,18 @@ export const translations = {
   },
 } as const;
 
+export const socialLinks = [
+  { icon: "email", href: "mailto:ceciliainesgutierrez@gmail.com", display: "ceciliainesgutierrez@gmail.com", external: false },
+  { icon: "linkedin", href: "https://www.linkedin.com/in/gutierrez-cecilia/", display: "gutierrez-cecilia", external: true },
+  { icon: "instagram", href: "https://www.instagram.com/cecigutierrezrod/", display: "@cecigutierrezrod", external: true },
+] as const;
+
 // Use a structural type so both locales are assignable
 export type Translations = {
   meta: { title: string; description: string };
   nav: { about: string; work: string; writing: string; mentoring: string; connect: string };
   hero: { location: string; greeting: string; tagline: string; taglineItalic: string; scroll: string };
-  about: { label: string; heading: string; headingAccent: string; p1: string; p1Company: string; p1End: string; p1University: string; p1End2: string; p2: string; p3: string };
+  about: { label: string; heading: string; headingAccent: string; p1: string; p2: string; p3: string };
   gallery: { label: string; heading: string; headingAccent: string; categories: { all: string; charcoal: string; pastel: string; digital: string; oil: string }; viewArtwork: string; watchProcess: string; backToGallery: string };
   writing: { label: string; heading: string; headingAccent: string; medium: string; substack: string; latestPosts: string; readMore: string; subscribe: string; subscribeDescription: string };
   podcast: { label: string; description: string; descriptionEnd: string };
