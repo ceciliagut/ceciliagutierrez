@@ -1,0 +1,70 @@
+/*
+ * Design Tokens — Cecilia Gutierrez
+ *
+ * Single source of truth for colors, fonts, and base tokens.
+ *
+ * Colors are raw HSL values (no hsl() wrapper) for Tailwind compatibility.
+ * Non-Tailwind consumers can use the --c-* resolved versions below.
+ */
+
+:root {
+  /* Raw HSL values (for Tailwind's hsl() wrapper) */
+  --background: 0 0% 100%;
+  --foreground: 25 40% 22%;
+  --card-foreground: 25 40% 22%;
+  --primary: 355 67% 48%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 1 30% 93%;
+  --muted-foreground: 25 25% 40%;
+  --surface: 30 10% 97%;
+  --border: 1 20% 88%;
+
+  /* Resolved colors (for non-Tailwind consumers) */
+  --c-background: hsl(0, 0%, 100%);
+  --c-foreground: hsl(25, 40%, 22%);
+  --c-card-foreground: hsl(25, 40%, 22%);
+  --c-primary: hsl(355, 67%, 48%);
+  --c-primary-foreground: hsl(0, 0%, 100%);
+  --c-muted: hsl(1, 30%, 93%);
+  --c-muted-foreground: hsl(25, 25%, 40%);
+  --c-surface: hsl(30, 10%, 97%);
+  --c-border: hsl(1, 20%, 88%);
+
+  /* Fonts */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Base */
+  --radius: 0.25rem;
+
+  /* Selection */
+  --selection-bg: hsl(38, 70%, 60%, 0.3);
+  --selection-color: hsl(25, 40%, 15%);
+}
+
+/* Dark mode — class-based only. Each consumer decides how to activate .dark */
+.dark {
+  --background: 25 40% 14%;
+  --foreground: 0 0% 100%;
+  --card-foreground: 0 0% 100%;
+  --primary: 355 67% 48%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 25 25% 18%;
+  --muted-foreground: 0 0% 70%;
+  --surface: 25 30% 16%;
+  --border: 25 25% 22%;
+
+  --c-background: hsl(25, 40%, 14%);
+  --c-foreground: hsl(0, 0%, 100%);
+  --c-card-foreground: hsl(0, 0%, 100%);
+  --c-primary: hsl(355, 67%, 48%);
+  --c-primary-foreground: hsl(0, 0%, 100%);
+  --c-muted: hsl(25, 25%, 18%);
+  --c-muted-foreground: hsl(0, 0%, 70%);
+  --c-surface: hsl(25, 30%, 16%);
+  --c-border: hsl(25, 25%, 22%);
+
+  --selection-bg: hsl(38, 50%, 50%, 0.2);
+  --selection-color: hsl(0, 0%, 100%);
+}
