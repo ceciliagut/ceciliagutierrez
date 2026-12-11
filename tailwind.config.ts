@@ -17,6 +17,14 @@ export default {
         mono: ["JetBrains Mono", "monospace"],
         body: ["DM Sans", "sans-serif"],
       },
+      fontSize: {
+        label: "11px",
+        "label-sm": "10px",
+      },
+      letterSpacing: {
+        label: "0.4em",
+        "label-tight": "0.25em",
+      },
       colors: {
         border: "hsl(var(--border))",
         background: "hsl(var(--background))",

@@ -59,7 +59,7 @@ const ArtworkGrid = ({ artworks, titles, subtitles, categoryLabels, locale }: Ar
               {subtitles[artwork.titleKey] && (
                 <p className="font-body text-xs text-white/80 mt-1">{subtitles[artwork.titleKey]}</p>
               )}
-              <p className="font-body text-[10px] tracking-[0.3em] uppercase text-white/70 mt-1">
+              <p className="text-label-sm text-white/70 mt-1">
                 {categoryLabels[artwork.category]}{artwork.year ? ` — ${artwork.year}` : ""}
               </p>
             </div>

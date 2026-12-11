@@ -8,7 +8,7 @@ interface CategoryFiltersProps {
 
 const CategoryFilters = ({ active, onChange, categoryLabels }: CategoryFiltersProps) => {
   return (
-    <div className="flex justify-center gap-8 mb-16 font-body text-[11px] tracking-[0.2em] uppercase">
+    <div className="flex justify-center gap-8 mb-16 text-nav">
       {CATEGORIES.map((key) => (
         <button
           key={key}

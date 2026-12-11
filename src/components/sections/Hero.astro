@@ -15,7 +15,7 @@ const { t, locale } = Astro.props;
 <nav class="bg-background flex justify-between items-center px-8 md:px-16 py-8">
   <div></div>
   <div
-    class="flex items-center gap-10 font-body text-[11px] tracking-[0.25em] uppercase text-muted-foreground opacity-0 animate-fade-in"
+    class="flex items-center gap-10 text-nav text-muted-foreground opacity-0 animate-fade-in"
     style="animation-delay: 0.5s"
   >
     <a href="#gallery" class="hover:text-foreground transition-colors duration-300 hidden md:block">{t.nav.work}</a>
@@ -46,7 +46,7 @@ const { t, locale } = Astro.props;
   <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6">
     {t.hero.location && (
       <p
-        class="font-body text-[11px] tracking-[0.4em] uppercase text-white/80 mb-10 opacity-0 animate-fade-up"
+        class="text-label text-white/80 mb-10 opacity-0 animate-fade-up"
         style="animation-delay: 0.3s"
       >
         {t.hero.location}

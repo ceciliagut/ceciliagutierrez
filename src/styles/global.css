@@ -23,13 +23,39 @@
   }
 
   ::selection {
-    background: hsl(38 70% 60% / 0.3);
-    color: hsl(25 40% 15%);
+    background: var(--selection-bg);
+    color: var(--selection-color);
   }
+}
 
-  .dark ::selection {
-    background: hsl(38 50% 50% / 0.2);
-    color: hsl(0 0% 100%);
+@layer components {
+  /* Typography — section labels */
+  .text-label {
+    @apply font-body uppercase;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+  }
+  .text-label-sm {
+    @apply font-body uppercase;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+  }
+  /* Typography — nav links */
+  .text-nav {
+    @apply font-body uppercase;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+  }
+  /* Typography — body text */
+  .text-body-lg {
+    @apply font-body text-base md:text-lg leading-[1.8];
+  }
+  .text-body-sm {
+    @apply font-body text-sm leading-[1.8];
+  }
+  /* Typography — section headings */
+  .text-heading {
+    @apply font-display text-4xl md:text-6xl font-medium;
   }
 }
 

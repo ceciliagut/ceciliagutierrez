@@ -66,7 +66,7 @@ const ImageViewer = ({
           >
             <ChevronLeft size={24} />
           </button>
-          <span className="font-body text-[10px] tracking-[0.2em] text-muted-foreground">
+          <span className="text-label-sm text-muted-foreground">
             {imageIndex + 1} / {images.length}
           </span>
           <button

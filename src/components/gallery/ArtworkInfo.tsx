@@ -60,7 +60,7 @@ const ArtworkInfo = ({
     )}
 
     {hasMultipleImages && !showVideo && (
-      <p className="font-body text-[10px] tracking-[0.2em] text-muted-foreground mt-6 hidden md:block">
+      <p className="text-label-sm text-muted-foreground mt-6 hidden md:block">
         {imageIndex + 1} / {imageCount}
       </p>
     )}
@@ -68,7 +68,7 @@ const ArtworkInfo = ({
     {videoSrc && (
       <button
         onClick={onToggleVideo}
-        className="mt-6 inline-flex items-center gap-2 font-body text-[10px] tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground transition-colors border-b border-muted-foreground/30 hover:border-foreground pb-1 self-start"
+        className="mt-6 inline-flex items-center gap-2 text-label-sm text-muted-foreground hover:text-foreground transition-colors border-b border-muted-foreground/30 hover:border-foreground pb-1 self-start"
       >
         {showVideo ? (
           <>
